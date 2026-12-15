@@ -15,6 +15,7 @@ from app_pages.ui import (
     desk_table,
     kpi_grid,
     pct,
+    render_spotlight,
     section,
     signed_units,
     tone_hit,
@@ -124,6 +125,8 @@ if block_key == "2026_walkforward":
         ])
     st.html(desk_table(["Bucket", "Decided", "Hit", "ROI", "Units"], rows))
     callout("LINE SETTING", metrics["book_reading"])
+
+render_spotlight()
 
 section("SCREEN", "What was allowed into the model")
 screen_path = __import__("pathlib").Path(__file__).resolve().parents[1] / "outputs" / "feature_selection.json"

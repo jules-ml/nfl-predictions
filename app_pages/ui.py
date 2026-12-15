@@ -445,6 +445,80 @@ def tickets_html(
     return f'<div class="stack">{"".join(cards)}</div>'
 
 
+def render_spotlight() -> None:
+    """Largest 2026 disagreements the model line won, next to the largest it lost."""
+    path = OUT / "edge_spotlight.json"
+    if not path.exists():
+        return
+    payload = json.loads(path.read_text())
+    overall = payload["overall"]
+    edge3 = payload["edge_3"]
+    edge15 = payload["edge_1_5"]
+    callout(
+        "EDGE SPOTLIGHT",
+        (
+            f"The model line was closer to the final margin than the close in {overall['closer_rate']:.1%} of {overall['n']} "
+            f"2026 games (MAE {overall['mae_model']:.2f} vs the close {overall['mae_vegas']:.2f}). "
+            f"On gaps of at least 3 points it was closer {edge3['closer_rate']:.1%} of the time and those sides covered "
+            f"{edge3['hit_rate']:.1%} ({edge3['units']:+.1f} units, n={edge3['decided']}). "
+            f"Gaps of at least 1.5 points covered {edge15['hit_rate']:.1%} ({edge15['units']:+.1f} units). "
+            f"{payload['clv']['reason']} "
+            "The cards are the three largest material disagreements the model won on absolute error, and the three largest it lost."
+        ),
+    )
+    uris = mark_uris()
+    left, right = st.columns(2)
+    for column, title, rows in (
+        (left, "Closer than the close", payload["wins"]),
+        (right, "Misses on the biggest gaps", payload["misses"]),
+    ):
+        with column:
+            show(f'<div class="kicker">{title}</div>')
+            show(_spotlight_cards(rows, uris))
+
+
+def _spotlight_cards(rows: list[dict], uris: dict) -> str:
+    cards = []
+    for row in rows:
+        won = row["kind"] == "closer"
+        badge = "CLOSER" if won else "MISS"
+        badge_class = "play" if won else "strong"
+        if row["outcome"] == 1:
+            side = f"{row['bet_team']} covered"
+        elif row["outcome"] == -1:
+            side = f"{row['bet_team']} did not cover"
+        else:
+            side = "push"
+        drivers = " · ".join(
+            f"<b>{d['label']}</b> {d['points']:+.1f} toward {d['toward']}" for d in row["drivers"]
+        )
+        away_logo = uris["logo"].get(row["away_team"], "")
+        home_logo = uris["logo"].get(row["home_team"], "")
+        cards.append(
+            f"""
+<article class="ticket">
+  <div class="ticket-top">
+    <div class="kicker">WK {row['week']} · {row['gameday']}</div>
+    <div class="badge {badge_class}">{badge}</div>
+  </div>
+  <div class="match">
+    <div class="club away"><img class="logo" src="{away_logo}" alt=""><div class="nick">{row['away_team']}</div><div class="rec">{row['away_score']}</div></div>
+    <div class="at">AT</div>
+    <div class="club home"><img class="logo" src="{home_logo}" alt=""><div class="nick">{row['home_team']}</div><div class="rec">{row['home_score']}</div></div>
+  </div>
+  <div class="prices">
+    <div class="price"><span>MODEL LINE</span><strong>{row['model_line_text']}</strong><em>error {row['model_ae']:.1f}</em></div>
+    <div class="price"><span>VEGAS LINE</span><strong>{row['vegas_line_text']}</strong><em>error {row['vegas_ae']:.1f}</em></div>
+    <div class="price"><span>GAP</span><strong>{row['edge']:+.1f}</strong><em>{side}</em></div>
+    <div class="price"><span>MARGIN</span><strong>{row['margin']:+.0f}</strong><em>home minus away</em></div>
+  </div>
+  <div class="why">{drivers}</div>
+</article>
+            """
+        )
+    return f'<div class="stack">{"".join(cards)}</div>'
+
+
 def render_tickets(
     frame: pd.DataFrame,
     standings: pd.DataFrame,

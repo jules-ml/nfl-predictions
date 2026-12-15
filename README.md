@@ -26,6 +26,14 @@ SHAP on the model that prices week 15, mean absolute contribution in points of m
 | Home defense | 2.15 |
 | Away defense | 1.32 |
 
+## Edge spotlight
+
+Nobody beats the close overall. The model line was closer to the final margin in **36.1%** of 208 games (mean absolute error **10.71** versus **9.42** for the close). On disagreements of at least 3 points, the model was closer in **33%** of games and those sides covered **40.4%** (−24.9 units, 109 decided). Disagreements of at least 1.5 points covered **39.5%** (−37.3 units).
+
+The spotlight cards are the three largest gaps of 3+ points where the model line was closer, shown next to the three largest gaps where it was not. One win: week 14, Chicago at Miami. The close was CHI −16.5. The model line was CHI −4.9. Miami lost by 6. The model missed the margin by 1.1 points; the close missed by 10.5, and Miami covered. One miss: week 1, Miami at Las Vegas. The model had Miami much too strong. Vegas was closer by a wide margin.
+
+There is no opening line in the public schedule, so these cards are not closing-line value. They do not show the number moving toward the model. They show whose number finished closer to the score.
+
 ## What was tested and left out
 
 Every other candidate was added, alone, to those four ratings and scored on a 2024–2025 walk-forward. A group had to cut mean log loss (straight-up and against the spread, averaged) by at least 0.002. 2026 was not used to choose. None cleared the bar. The screen used 80 trees and a fixed 13.5-point scale so the comparison is about the features, not a retune.

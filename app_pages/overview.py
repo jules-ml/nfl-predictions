@@ -13,6 +13,7 @@ from app_pages.ui import (
     desk_table,
     kpi_grid,
     pct,
+    render_spotlight,
     render_tickets,
     section,
     signed_units,
@@ -71,6 +72,8 @@ kpi_grid(
         },
     ]
 )
+
+render_spotlight()
 
 section("SCOREBOARD", "Who beat the number")
 home = block["baselines"]["home"]
