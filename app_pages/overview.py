@@ -154,6 +154,12 @@ with right:
 section("BOARD", f"Largest model disagreements, week {int(metrics['current_week'])}")
 st.caption("These are the model's strongest leans against the current number. The 2026 backtest lost money on leans like these. The badge is model confidence, not a recommendation.")
 week = bundle["this_week"].sort_values("bet_prob", ascending=False)
+clubs = sorted(set(week["home_team"]) | set(week["away_team"]))
+names = bundle["teams"].set_index("team_abbr")["team_name"].to_dict()
+selected = st.selectbox("Explore a team", ["All teams"] + clubs,
+                        format_func=lambda t: names.get(t, t), key="overview_team")
+if selected != "All teams":
+    week = week[week["home_team"].eq(selected) | week["away_team"].eq(selected)]
 render_tickets(week, bundle["standings"], bundle["teams"], limit=3, sort=False)
 
 callout("LINE SETTING", metrics["book_reading"])
