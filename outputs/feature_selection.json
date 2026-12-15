@@ -1,0 +1,198 @@
+{
+  "selection_seasons": [
+    2024,
+    2025
+  ],
+  "keep_margin": 0.002,
+  "sigma": 13.5,
+  "trees": 80,
+  "baseline_features": [
+    "home_off",
+    "away_off",
+    "home_def",
+    "away_def"
+  ],
+  "baseline_logloss_mean": 0.6790108610530738,
+  "baseline_logloss_win": 0.6382128709324615,
+  "baseline_logloss_cover": 0.7198088511736861,
+  "combination_logloss_mean": 0.6790108610530738,
+  "combination_delta": 0.0,
+  "combination_note": "No eligible group cleared the bar. The final model stays on the baseline ratings.",
+  "final_features": [
+    "home_off",
+    "away_off",
+    "home_def",
+    "away_def"
+  ],
+  "groups": [
+    {
+      "group": "recent_form",
+      "features": [
+        "home_off_l4",
+        "away_off_l4",
+        "home_def_l4",
+        "away_def_l4"
+      ],
+      "note": "Last four games of offense and defense, on top of the season-to-date rating.",
+      "eligible": true,
+      "delta_logloss": 0.008718707761995681,
+      "logloss_mean": 0.6877295688150695,
+      "logloss_win": 0.6468057402970724,
+      "logloss_cover": 0.7286533973330668,
+      "kept": false
+    },
+    {
+      "group": "rest_diff",
+      "features": [
+        "rest_diff"
+      ],
+      "note": "Home rest days minus away rest days.",
+      "eligible": true,
+      "delta_logloss": 0.002004135030766019,
+      "logloss_mean": 0.6810149960838399,
+      "logloss_win": 0.6402511692008547,
+      "logloss_cover": 0.7217788229668249,
+      "kept": false
+    },
+    {
+      "group": "division",
+      "features": [
+        "div_game"
+      ],
+      "note": "Divisional game.",
+      "eligible": true,
+      "delta_logloss": 0.004011171071883202,
+      "logloss_mean": 0.683022032124957,
+      "logloss_win": 0.642579902280322,
+      "logloss_cover": 0.7234641619695921,
+      "kept": false
+    },
+    {
+      "group": "neutral_site",
+      "features": [
+        "neutral"
+      ],
+      "note": "Neutral site, including international games.",
+      "eligible": true,
+      "delta_logloss": 0.0025218370855388805,
+      "logloss_mean": 0.6815326981386127,
+      "logloss_win": 0.6411036849646987,
+      "logloss_cover": 0.7219617113125266,
+      "kept": false
+    },
+    {
+      "group": "dome_surface",
+      "features": [
+        "is_dome",
+        "is_turf",
+        "surface_known"
+      ],
+      "note": "Fixed dome and artificial surface. Retractable open/closed is not used; that is a game-day call.",
+      "eligible": true,
+      "delta_logloss": 0.0054081255480940005,
+      "logloss_mean": 0.6844189866011678,
+      "logloss_win": 0.6437476955650553,
+      "logloss_cover": 0.7250902776372803,
+      "kept": false
+    },
+    {
+      "group": "rest_calendar",
+      "features": [
+        "short_home",
+        "short_away",
+        "bye_home",
+        "bye_away"
+      ],
+      "note": "Short week (rest \u2264 6 days) and a bye (rest \u2265 13), beyond the rest difference already in the baseline.",
+      "eligible": true,
+      "delta_logloss": 0.001540591652760881,
+      "logloss_mean": 0.6805514527058347,
+      "logloss_win": 0.6391067559037041,
+      "logloss_cover": 0.7219961495079652,
+      "kept": false
+    },
+    {
+      "group": "travel",
+      "features": [
+        "home_travel_miles",
+        "away_travel_miles",
+        "tz_shift"
+      ],
+      "note": "Away miles from the club's home stadium to the site, home miles only when the game is neutral, and the away team's time-zone shift.",
+      "eligible": true,
+      "delta_logloss": 0.007231083944482464,
+      "logloss_mean": 0.6862419449975563,
+      "logloss_win": 0.643672343685802,
+      "logloss_cover": 0.7288115463093107,
+      "kept": false
+    },
+    {
+      "group": "primetime",
+      "features": [
+        "is_primetime"
+      ],
+      "note": "Thursday through Saturday, Monday, or a Sunday kick at 7pm Eastern or later.",
+      "eligible": true,
+      "delta_logloss": 0.00289155388135498,
+      "logloss_mean": 0.6819024149344288,
+      "logloss_win": 0.6406499852637564,
+      "logloss_cover": 0.7231548446051014,
+      "kept": false
+    },
+    {
+      "group": "altitude",
+      "features": [
+        "high_altitude"
+      ],
+      "note": "Denver and Mexico City, 5,000 feet and above.",
+      "eligible": true,
+      "delta_logloss": 0.002197610953795115,
+      "logloss_mean": 0.681208472006869,
+      "logloss_win": 0.6405368972821593,
+      "logloss_cover": 0.7218800467315787,
+      "kept": false
+    },
+    {
+      "group": "key_number",
+      "features": [
+        "key_number"
+      ],
+      "note": "Closing line within half a point of 3 or 7. This is market information, not a fundamental.",
+      "eligible": true,
+      "delta_logloss": 0.0018637392945521913,
+      "logloss_mean": 0.680874600347626,
+      "logloss_win": 0.6401021075150843,
+      "logloss_cover": 0.7216470931801678,
+      "kept": false
+    },
+    {
+      "group": "qb_availability",
+      "features": [
+        "home_qb_out",
+        "away_qb_out"
+      ],
+      "note": "Previous starter listed Out on an injury report dated on or before kickoff.",
+      "eligible": true,
+      "delta_logloss": 0.005601704953475339,
+      "logloss_mean": 0.6846125660065492,
+      "logloss_win": 0.6429803506084573,
+      "logloss_cover": 0.7262447814046412,
+      "kept": false
+    },
+    {
+      "group": "weather_observed",
+      "features": [
+        "temp_observed",
+        "wind_observed",
+        "weather_missing"
+      ],
+      "note": "Actual temperature and wind. Upper bound only. Not a forecast, and not eligible for the final model.",
+      "eligible": false,
+      "delta_logloss": 0.010542210619577164,
+      "logloss_mean": 0.689553071672651,
+      "logloss_win": 0.6454987078454644,
+      "logloss_cover": 0.7336074354998376,
+      "kept": false
+    }
+  ]
+}
