@@ -76,7 +76,7 @@ Home win probability is the probability the margin is positive. Cover probabilit
 
 The residual scale is **not** the in-sample training error, which would look too sure of itself. For 2026 it is the 2025 residual of a model trained only on 2022–2024: **{m['sigma_xgb_2026']:.2f} points**. The forward model that prices week {int(m['current_week'])} and the rest of the year was fit on **{m['forward_train_n']:,}** completed games through week {int(m['last_completed_week'])}.
 
-Ridge's 2026 RMSE is {b['margin']['rmse_ridge']:.2f}, better than XGBoost's {b['margin']['rmse_model']:.2f} and still worse than the close at {b['margin']['rmse_market']:.2f}. XGBoost stays the desk model because that was the model under test. It is not the best forecast in the set. The close is.
+The published power rating has 2026 RMSE {b['margin']['rmse_model']:.2f}; the ridge comparison has {b['margin']['rmse_ridge']:.2f}; the close has {b['margin']['rmse_market']:.2f}. Lower is better.
 """
 )
 
@@ -96,8 +96,8 @@ Break-even at −110 is {m['breakeven_hit_rate']:.2%}. A balanced book holds abo
 section("BOOK", "What a desk should do with this")
 callout("DO NOT SHADE THE NUMBER", m["book_reading"])
 st.markdown(
-    """
-The useful artifact is the audit, not a bet slip. The fair line says where a fundamental view differs from the close, and by how many points. In this sample that difference is large, about 3.9 points on average, and it has the wrong sign relative to how games actually missed the number. Moving the posted line toward the model would have made the close worse.
+    f"""
+The useful artifact is the audit, not a bet slip. The fair line says where a fundamental view differs from the close, and by how many points. In this sample that difference is large, about {b['closing_residual']['mean_abs_edge']:.1f} points on average, and it has the wrong sign relative to how games actually missed the number. Moving the posted line toward the model would have made the close worse.
 
 Public ticket and handle percentages are not in the nflverse extract, so this desk does not invent a "public side." Disagreement with the close is not the same thing as fading the public.
 """
@@ -112,7 +112,7 @@ st.markdown(
 - The normal distribution has no probability on ties. Ties are rare and are dropped from the straight-up scores.
 - Playoff tie-breaks are a short version of the NFL procedure. Seeding in a tight division can be wrong by a coin-flip rule the league would break differently.
 - 2026 probabilities on the futures board inherit a model that is already too far from the close. They are scenarios.
-- Sample size: about 200 decided bets. The Wilson interval is the right way to read a hit rate. It is entirely below break-even here, which is stronger than "we were unlucky for a month," and it is still one season.
+- Sample size: about 200 decided bets. The Wilson interval is the right way to read a hit rate. It includes break-even here, so the sample does not establish either an advantage or a statistically reliable disadvantage.
 """
 )
 
