@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import base64
+from html import escape
+from urllib.parse import quote
 import json
 from pathlib import Path
 
@@ -81,6 +83,10 @@ h1, h2, h3 { font-family: "Barlow Condensed", sans-serif; letter-spacing: 0.08em
 .club.away { align-items: flex-start; text-align: left; }
 .club.home { align-items: flex-end; text-align: right; }
 .halo { position: absolute; width: 120px; height: 90px; filter: blur(8px); opacity: 0.55; z-index: 0; }
+.team-link { display: inline-flex; position: relative; z-index: 2; cursor: pointer; border-radius: 8px; text-decoration: none; }
+.team-link:hover img, .team-link:focus-visible img { filter: drop-shadow(0 0 8px #e0b23a); transform: scale(1.08); }
+.team-link:focus-visible { outline: 2px solid #e0b23a; }
+.team-link img { transition: transform .15s ease, filter .15s ease; }
 .logo { height: 74px; width: 74px; object-fit: contain; position: relative; z-index: 1; }
 .word { height: 28px; max-width: 156px; object-fit: contain; margin-top: 0.2rem; position: relative; z-index: 1;
   background: rgba(243,239,228,0.94); border-radius: 4px; padding: 2px 6px; }
@@ -367,6 +373,15 @@ def _when(row: pd.Series) -> str:
     return date
 
 
+def team_logo_link(abbr: str, logo: str, css: str = "logo") -> str:
+    """Keep the existing logo, with an accessible same-app team link."""
+    club = escape(str(abbr), quote=True)
+    url = "/team?club=" + quote(str(abbr), safe="")
+    return (f'<a class="team-link" href="{url}" target="_self" '
+            f'aria-label="Explore {club}" title="Explore {club}">'
+            f'<img class="{css}" src="{escape(logo, quote=True)}" alt="{club}"></a>')
+
+
 def _club(abbr: str, side: str, info: dict, record: str, uris: dict) -> str:
     color = info.get("team_color") or GOLD
     logo = uris["logo"].get(abbr, "")
@@ -375,7 +390,7 @@ def _club(abbr: str, side: str, info: dict, record: str, uris: dict) -> str:
     return f"""
 <div class="club {side}">
   <div class="halo" style="background: radial-gradient(circle, {color} 0%, transparent 70%)"></div>
-  <img class="logo" src="{logo}" alt="{abbr}">
+  {team_logo_link(abbr, logo)}
   {word_html}
   <div class="rec">{record}</div>
 </div>
@@ -513,9 +528,9 @@ def _spotlight_cards(rows: list[dict], uris: dict) -> str:
     <div class="badge {badge_class}">{badge}</div>
   </div>
   <div class="match">
-    <div class="club away"><img class="logo" src="{away_logo}" alt=""><div class="nick">{row['away_team']}</div><div class="rec">{row['away_score']}</div></div>
+    <div class="club away">{team_logo_link(row["away_team"], away_logo)}<div class="nick">{row['away_team']}</div><div class="rec">{row['away_score']}</div></div>
     <div class="at">AT</div>
-    <div class="club home"><img class="logo" src="{home_logo}" alt=""><div class="nick">{row['home_team']}</div><div class="rec">{row['home_score']}</div></div>
+    <div class="club home">{team_logo_link(row["home_team"], home_logo)}<div class="nick">{row['home_team']}</div><div class="rec">{row['home_score']}</div></div>
   </div>
   <div class="prices">
     <div class="price"><span>MODEL LINE</span><strong>{row['model_line_text']}</strong><em>error {row['model_ae']:.1f}</em></div>
@@ -575,7 +590,7 @@ def standings_board(standings: pd.DataFrame, teams: pd.DataFrame, conference: st
             rows.append(
                 f"""
 <div class="srow">
-  <img class="logo-sm" src="{logo}" alt="{rec.team}">
+  {team_logo_link(rec.team, logo, "logo-sm")}
   <div>
     <div class="sname">{rec.team_nick.upper()}</div>
     <div class="smeta">{_record(pd.Series(rec._asdict()))} · proj {rec.proj_wins:.1f}</div>
@@ -603,7 +618,7 @@ def futures_board(standings: pd.DataFrame, conference: str) -> None:
         rows.append(
             f"""
 <div class="srow">
-  <img class="logo-sm" src="{logo}" alt="">
+  {team_logo_link(rec.team, logo, "logo-sm")}
   <div>
     <div class="sname">{rec.team_nick.upper()}</div>
     <div class="smeta">{_record(pd.Series(rec._asdict()))} · bye {rec.p_bye:.0%} · SB {rec.p_superbowl:.0%}</div>
