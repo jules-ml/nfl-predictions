@@ -147,7 +147,17 @@ def load_bundle() -> dict:
     metrics = json.loads((OUT / "metrics.json").read_text())
 
     def csv(name: str) -> pd.DataFrame:
-        return pd.read_csv(OUT / name)
+        frame = pd.read_csv(OUT / name)
+        # Older model exports omitted the UI-only confidence tier.
+        if {"bet_prob", "has_spread"}.issubset(frame.columns):
+            prob = pd.to_numeric(frame["bet_prob"], errors="coerce")
+            posted = frame["has_spread"].astype(str).str.lower().isin(["true", "1", "1.0"])
+            frame["tier"] = np.select(
+                [posted & (prob >= 0.62), posted & (prob >= 0.58),
+                 posted & (prob >= 0.55), posted & prob.notna()],
+                ["strong", "play", "lean", "pass"], default=""
+            )
+        return frame
 
     return {
         "metrics": metrics,
@@ -404,7 +414,8 @@ def tickets_html(
         series = pd.Series(row._asdict())
         home, away = series.home_team, series.away_team
         has_line = bool(series.has_spread) if "has_spread" in series and _finite(series.has_spread) else _finite(series.spread_line)
-        tier = series.tier if isinstance(series.tier, str) else ""
+        raw_tier = series.get("tier", "")
+        tier = raw_tier if isinstance(raw_tier, str) else ""
         if not has_line:
             tier_class, tier_name = "noline", "NO LINE"
         else:
