@@ -62,7 +62,7 @@ kpi_grid(
             "label": "Cover Brier",
             "value": f"{cover['brier_model']:.3f}",
             "tone": "bad" if cover["brier_model"] > cover["brier_market"] else "good",
-            "sub": f"No-vig close {cover['brier_market']:.3f} · lower is sharper",
+            "sub": f"Market baseline {cover['brier_market']:.3f} · lower is sharper",
         },
         {
             "label": "Edge vs close",
@@ -94,10 +94,10 @@ st.html(
     desk_table(
         ["Rule", "Hit", "ROI", "Units", "Decided", "Note"],
         [
-            row("XGBoost, every close", all_bets, "Primary desk model"),
-            row("XGBoost ≥ 55%", block["model"]["p55"], "Precommitted"),
-            row("XGBoost ≥ 58%", block["model"]["p58"], "Precommitted"),
-            row("XGBoost ≥ 62%", block["model"]["p62"], "Precommitted"),
+            row("Power rating, every close", all_bets, "Primary desk model"),
+            row("Power rating ≥ 55%", block["model"]["p55"], "Precommitted"),
+            row("Power rating ≥ 58%", block["model"]["p58"], "Precommitted"),
+            row("Power rating ≥ 62%", block["model"]["p62"], "Precommitted"),
             row("Ridge, every close", ridge, "Same features, linear"),
             row("Always home", home, "Baseline"),
             row("Always favorite", fav, "Baseline"),
@@ -115,7 +115,7 @@ frame["ridge_c"] = frame["units_ridge"].cumsum()
 frame["home_c"] = frame["units_home"].cumsum()
 frame["fav_c"] = frame["units_fav"].fillna(0).cumsum()
 fig = go.Figure()
-fig.add_trace(go.Scatter(x=frame["gameday"], y=frame["xgb"], name="XGBoost", line=dict(color=GOLD, width=2.6)))
+fig.add_trace(go.Scatter(x=frame["gameday"], y=frame["xgb"], name="Power rating", line=dict(color=GOLD, width=2.6)))
 fig.add_trace(go.Scatter(x=frame["gameday"], y=frame["lean"], name="≥ 55%", line=dict(color=BLUE, width=1.8)))
 fig.add_trace(go.Scatter(x=frame["gameday"], y=frame["ridge_c"], name="Ridge", line=dict(color=MAGENTA, width=1.5)))
 fig.add_trace(go.Scatter(x=frame["gameday"], y=frame["home_c"], name="Home", line=dict(color=MUTED, width=1.2, dash="dash")))
@@ -140,7 +140,7 @@ with left:
     chart(fig)
 with right:
     fig = go.Figure(go.Bar(
-        x=["Closing line", "Ridge", "XGBoost"],
+        x=["Closing line", "Ridge", "Power rating"],
         y=[margin["rmse_market"], margin["rmse_ridge"], margin["rmse_model"]],
         marker_color=[BLUE, MAGENTA, GOLD],
         text=[f"{margin['rmse_market']:.2f}", f"{margin['rmse_ridge']:.2f}", f"{margin['rmse_model']:.2f}"],
@@ -148,10 +148,10 @@ with right:
     ))
     apply_layout(fig, 380)
     fig.update_layout(title=dict(text="Margin RMSE, points", font=dict(color=GOLD, size=16), x=0),
-                      yaxis_range=[10, 16], margin=dict(l=48, r=12, t=56, b=36))
+                      yaxis_rangemode="tozero", margin=dict(l=48, r=12, t=56, b=36))
     chart(fig)
 
-section("BOARD", "Largest model disagreements, week 15")
+section("BOARD", f"Largest model disagreements, week {int(metrics['current_week'])}")
 st.caption("These are the model's strongest leans against the current number. The 2026 backtest lost money on leans like these. The badge is model confidence, not a recommendation.")
 week = bundle["this_week"].sort_values("bet_prob", ascending=False)
 render_tickets(week, bundle["standings"], bundle["teams"], limit=3, sort=False)
