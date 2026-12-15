@@ -1,0 +1,218 @@
+{
+  "rule": "Material disagreement is an absolute gap of at least 3 points. A win means the model line was closer to the final margin than the close. The three largest wins are shown next to the three largest misses.",
+  "clv": {
+    "available": false,
+    "reason": "The public schedule has one closing number, so open-to-close movement is not measurable. These cards are closer-to-the-margin, not closing-line value."
+  },
+  "overall": {
+    "n": 208,
+    "decided": 201,
+    "hit_rate": 0.4975124378109453,
+    "units": -9.535425979264183,
+    "closer_rate": 0.4567307692307692,
+    "mae_model": 10.137973617393813,
+    "mae_vegas": 9.415865384615385
+  },
+  "edge_1_5": {
+    "n": 134,
+    "decided": 131,
+    "hit_rate": 0.4580152671755725,
+    "units": -15.870093843054029,
+    "closer_rate": 0.417910447761194,
+    "mae_model": 10.85815796489826,
+    "mae_vegas": 9.712686567164178
+  },
+  "edge_3": {
+    "n": 81,
+    "decided": 78,
+    "hit_rate": 0.47435897435897434,
+    "units": -7.1538126070687875,
+    "closer_rate": 0.4074074074074074,
+    "mae_model": 11.258491144100628,
+    "mae_vegas": 9.518518518518519
+  },
+  "wins": [
+    {
+      "kind": "closer",
+      "game_id": "2026_14_CHI_MIA",
+      "gameday": "2026-12-13",
+      "week": 14,
+      "away_team": "CHI",
+      "home_team": "MIA",
+      "away_score": 29,
+      "home_score": 23,
+      "margin": -6.0,
+      "model_line": -2.2134933742680127,
+      "vegas_line": -16.5,
+      "model_line_text": "CHI -2.2",
+      "vegas_line_text": "CHI -16.5",
+      "edge": 14.286506625731988,
+      "model_ae": 3.7865066257319873,
+      "vegas_ae": 10.5,
+      "model_closer": true,
+      "bet_team": "MIA",
+      "outcome": 1,
+      "units": 0.9259259259259259,
+      "drivers": [
+        {
+          "feature": "power_rating",
+          "label": "Shrunk point rating, 3-year decay, continuity prior",
+          "points": -2.2134933742680127,
+          "toward": "away"
+        }
+      ]
+    },
+    {
+      "kind": "closer",
+      "game_id": "2026_05_BAL_ATL",
+      "gameday": "2026-10-11",
+      "week": 5,
+      "away_team": "BAL",
+      "home_team": "ATL",
+      "away_score": 30,
+      "home_score": 23,
+      "margin": -7.0,
+      "model_line": -5.399216430388311,
+      "vegas_line": 3.5,
+      "model_line_text": "BAL -5.4",
+      "vegas_line_text": "ATL -3.5",
+      "edge": -8.89921643038831,
+      "model_ae": 1.6007835696116892,
+      "vegas_ae": 10.5,
+      "model_closer": true,
+      "bet_team": "BAL",
+      "outcome": 1,
+      "units": 0.8,
+      "drivers": [
+        {
+          "feature": "power_rating",
+          "label": "Shrunk point rating, 3-year decay, continuity prior",
+          "points": -5.399216430388311,
+          "toward": "away"
+        }
+      ]
+    },
+    {
+      "kind": "closer",
+      "game_id": "2026_05_TB_DAL",
+      "gameday": "2026-10-08",
+      "week": 5,
+      "away_team": "TB",
+      "home_team": "DAL",
+      "away_score": 24,
+      "home_score": 16,
+      "margin": -8.0,
+      "model_line": 0.9597716940502273,
+      "vegas_line": 9.5,
+      "model_line_text": "DAL -1.0",
+      "vegas_line_text": "DAL -9.5",
+      "edge": -8.540228305949773,
+      "model_ae": 8.959771694050227,
+      "vegas_ae": 17.5,
+      "model_closer": true,
+      "bet_team": "TB",
+      "outcome": 1,
+      "units": 0.8928571428571429,
+      "drivers": [
+        {
+          "feature": "power_rating",
+          "label": "Shrunk point rating, 3-year decay, continuity prior",
+          "points": 0.9597716940502273,
+          "toward": "home"
+        }
+      ]
+    }
+  ],
+  "misses": [
+    {
+      "kind": "miss",
+      "game_id": "2026_06_CAR_PHI",
+      "gameday": "2026-10-18",
+      "week": 6,
+      "away_team": "CAR",
+      "home_team": "PHI",
+      "away_score": 25,
+      "home_score": 14,
+      "margin": -11.0,
+      "model_line": 9.8,
+      "vegas_line": -3.0,
+      "model_line_text": "PHI -9.8",
+      "vegas_line_text": "CAR -3.0",
+      "edge": 12.8,
+      "model_ae": 20.8,
+      "vegas_ae": 8.0,
+      "model_closer": false,
+      "bet_team": "PHI",
+      "outcome": -1,
+      "units": -1.0,
+      "drivers": [
+        {
+          "feature": "power_rating",
+          "label": "Shrunk point rating, 3-year decay, continuity prior",
+          "points": 9.8,
+          "toward": "home"
+        }
+      ]
+    },
+    {
+      "kind": "miss",
+      "game_id": "2026_12_NYJ_MIA",
+      "gameday": "2026-11-29",
+      "week": 12,
+      "away_team": "NYJ",
+      "home_team": "MIA",
+      "away_score": 23,
+      "home_score": 12,
+      "margin": -11.0,
+      "model_line": 5.6216556728670755,
+      "vegas_line": -6.5,
+      "model_line_text": "MIA -5.6",
+      "vegas_line_text": "NYJ -6.5",
+      "edge": 12.121655672867075,
+      "model_ae": 16.621655672867075,
+      "vegas_ae": 4.5,
+      "model_closer": false,
+      "bet_team": "MIA",
+      "outcome": -1,
+      "units": -1.0,
+      "drivers": [
+        {
+          "feature": "power_rating",
+          "label": "Shrunk point rating, 3-year decay, continuity prior",
+          "points": 5.6216556728670755,
+          "toward": "home"
+        }
+      ]
+    },
+    {
+      "kind": "miss",
+      "game_id": "2026_09_JAX_BAL",
+      "gameday": "2026-11-05",
+      "week": 9,
+      "away_team": "JAX",
+      "home_team": "BAL",
+      "away_score": 33,
+      "home_score": 10,
+      "margin": -23.0,
+      "model_line": 3.5499582487318775,
+      "vegas_line": -8.5,
+      "model_line_text": "BAL -3.5",
+      "vegas_line_text": "JAX -8.5",
+      "edge": 12.049958248731878,
+      "model_ae": 26.549958248731876,
+      "vegas_ae": 14.5,
+      "model_closer": false,
+      "bet_team": "BAL",
+      "outcome": -1,
+      "units": -1.0,
+      "drivers": [
+        {
+          "feature": "power_rating",
+          "label": "Shrunk point rating, 3-year decay, continuity prior",
+          "points": 3.5499582487318775,
+          "toward": "home"
+        }
+      ]
+    }
+  ]
+}

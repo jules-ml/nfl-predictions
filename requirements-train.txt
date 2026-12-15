@@ -1,0 +1,8 @@
+-r requirements.txt
+scikit-learn>=1.5,<2
+xgboost>=2.1,<4
+scipy>=1.11,<2
+matplotlib>=3.8,<4
+shap>=0.46,<1
+pyarrow>=15,<22
+pytest>=8,<9

@@ -1,0 +1,5 @@
+feature,label,mean_abs_shap
+home_off,Home offense EPA/play,3.1259274
+away_off,Away offense EPA/play,3.0833566
+home_def,Home defense EPA allowed,2.1513891
+away_def,Away defense EPA allowed,1.3217598
