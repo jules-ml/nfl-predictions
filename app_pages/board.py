@@ -20,12 +20,11 @@ filters = st.columns([2, 2])
 with filters[0]:
     picked = st.multiselect("Team", teams, placeholder="All clubs")
 with filters[1]:
-    tiers = st.multiselect("Badge", ["strong", "play", "lean", "pass"], default=["strong", "play", "lean", "pass"])
+    tiers = st.multiselect("Badge", ["strong", "play", "lean", "pass", ""], default=["strong", "play", "lean", "pass", ""], format_func=lambda value: value.upper() or "NO LINE")
 
 view = week
 if picked:
     view = view[view["home_team"].isin(picked) | view["away_team"].isin(picked)]
-if tiers:
-    view = view[view["tier"].isin(tiers)]
+view = view[view["tier"].isin(tiers)]
 view = view.assign(_gap=view["edge"].abs()).sort_values(["_gap", "gameday"], ascending=[False, True])
 render_tickets(view, bundle["standings"], bundle["teams"], sort=False)
