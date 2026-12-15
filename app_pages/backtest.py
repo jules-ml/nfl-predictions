@@ -39,7 +39,7 @@ breakeven = metrics["breakeven_hit_rate"]
 
 section("BACKTEST", choice)
 if block_key != "2026_walkforward":
-    st.caption("2025 is the robustness check. The model was not chosen because it won 2025, and 2025 was not used to pick the 2026 thresholds.")
+    st.caption("2025 is the robustness check. 2025 was used in model specification research and is not an untouched final test.")
 
 lo, hi = all_bets["hit_ci"]
 kpi_grid(
@@ -59,7 +59,7 @@ scored["xgb"] = scored["units_model"].cumsum()
 scored["home_c"] = scored["units_home"].cumsum()
 scored["ridge_c"] = scored["units_ridge"].cumsum()
 fig = go.Figure()
-fig.add_trace(go.Scatter(x=scored["gameday"], y=scored["xgb"], name="XGBoost", line=dict(color=GOLD, width=2.4)))
+fig.add_trace(go.Scatter(x=scored["gameday"], y=scored["xgb"], name="Power rating", line=dict(color=GOLD, width=2.4)))
 fig.add_trace(go.Scatter(x=scored["gameday"], y=scored["ridge_c"], name="Ridge", line=dict(color=MAGENTA, width=1.5)))
 fig.add_trace(go.Scatter(x=scored["gameday"], y=scored["home_c"], name="Home", line=dict(color="#9A9488", width=1.2, dash="dash")))
 fig.add_hline(y=0, line_color="#5c574e")
@@ -193,7 +193,7 @@ fig = go.Figure(go.Bar(
 apply_layout(fig, 460)
 fig.update_layout(xaxis_title="Mean |SHAP|, points of home margin", margin=dict(l=180, r=20, t=30, b=40))
 chart(fig)
-st.caption("SHAP is on the forward model, trained through the last completed week, explained on a sample of that training window. Positive SHAP on a game card pushes the fair margin toward the home team.")
+st.caption("Archived tree-model SHAP values are exploratory and do not explain the published power rating.")
 
 section("LOG", "Game results")
 clubs = sorted(set(frame["home_team"]) | set(frame["away_team"]))
