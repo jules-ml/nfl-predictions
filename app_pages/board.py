@@ -27,5 +27,5 @@ if picked:
     view = view[view["home_team"].isin(picked) | view["away_team"].isin(picked)]
 if tiers:
     view = view[view["tier"].isin(tiers)]
-view = view.sort_values(["bet_prob", "gameday"], ascending=[False, True])
+view = view.assign(_gap=view["edge"].abs()).sort_values(["_gap", "gameday"], ascending=[False, True])
 render_tickets(view, bundle["standings"], bundle["teams"], sort=False)

@@ -3,7 +3,7 @@
   "data_through": "2026-12-14",
   "last_completed_week": 14,
   "current_week": 15,
-  "primary_model": "xgboost_margin",
+  "primary_model": "shrunk_power_rating_w3_decay_continuity",
   "comparison_models": [
     "ridge_margin",
     "closing_line",
@@ -12,15 +12,15 @@
   ],
   "breakeven_hit_rate": 0.5238095238095238,
   "hold_balanced_110": 0.045454545454545456,
-  "sigma_xgb_2026": 13.353969539725481,
+  "sigma_xgb_2026": 13.62920365180341,
   "sigma_ridge_2026": 12.692009844683303,
   "sigma_xgb_2025": 13.655756638541021,
   "forward_train_n": 1347,
   "features": [
-    "home_off",
-    "away_off",
-    "home_def",
-    "away_def"
+    "opponent_adjusted_points",
+    "home_field",
+    "coach_qb_snap_continuity",
+    "three_year_decay"
   ],
   "feature_labels": {
     "home_off": "Home offense EPA/play",
@@ -35,98 +35,98 @@
     "div_game": "Division game",
     "neutral": "Neutral site"
   },
-  "headline": "Walk-forward on the 2026 regular season through the last completed week (201 decided bets against the closing number): XGBoost covered 41.3% (95% Wilson interval 34.7%\u201348.2%), ROI -20.3%, -42.3 units at the posted spread price. The entire 95% interval is below the 52.38% break-even at \u2212110. The closing line remains the better margin forecast (RMSE 11.98 versus the model's 13.51).",
+  "headline": "Walk-forward on the 2026 regular season through the last completed week (201 decided bets against the closing number): The shrunk power rating covered 49.8% (95% Wilson interval 42.9%\u201356.6%), ROI -4.6%, -9.5 units at the posted spread price. The interval includes the 52.38% break-even at \u2212110, so the result is not a demonstrated edge. The closing line remains the better margin forecast (RMSE 11.98 versus the model's 12.83). Mean absolute error is 10.14 versus 9.42 for the close.",
   "clv": {
     "available": 0,
     "reason": "nflverse publishes one closing spread per game (Pro Football Reference). A public opening-line file that can be redistributed and that covers the 2026 season was not available, so closing-line value versus an earlier number is not estimated. Betting the close has CLV of zero by construction. The test used instead is whether the model's disagreement with the close predicts the closing residual."
   },
   "seasons": {
     "2026_walkforward": {
-      "n_games": 208,
+      "n_games": 272,
       "n_with_spread": 208,
       "model": {
         "all": {
           "n": 208,
           "decided": 201,
-          "wins": 83,
-          "losses": 118,
+          "wins": 100,
+          "losses": 101,
           "pushes": 7,
-          "hit_rate": 0.4129353233830846,
+          "hit_rate": 0.4975124378109453,
           "hit_ci": [
-            0.34712181026957356,
-            0.4820144589257461
+            0.4290872931723746,
+            0.5660308859474916
           ],
-          "units": -42.27210099667728,
-          "roi": -0.2032312547917177,
+          "units": -9.535425979264183,
+          "roi": -0.045843394131077804,
           "roi_ci": [
-            -0.30446171435355585,
-            -0.09844350553701162
+            -0.15146953431880092,
+            0.0535974500765924
           ],
-          "flat_110_roi": -0.20454545454545453,
-          "flat_110_units": -42.54545454545454,
+          "flat_110_roi": -0.045843394131077804,
+          "flat_110_units": -9.535425979264183,
           "tier": "all"
         },
         "p55": {
-          "n": 151,
-          "decided": 146,
+          "n": 127,
+          "decided": 124,
           "wins": 58,
-          "losses": 88,
-          "pushes": 5,
-          "hit_rate": 0.3972602739726027,
+          "losses": 66,
+          "pushes": 3,
+          "hit_rate": 0.46774193548387094,
           "hit_ci": [
-            0.3214994215435278,
-            0.4782891551935066
+            0.3822121931258473,
+            0.5552103672926705
           ],
-          "units": -35.062398187300644,
-          "roi": -0.23220131249867976,
+          "units": -12.748400721360907,
+          "roi": -0.10038110804221187,
           "roi_ci": [
-            -0.3940060829105869,
-            -0.08374689330713521
+            -0.23689923266564522,
+            0.03381897507618142
           ],
-          "flat_110_roi": -0.23359422034918728,
-          "flat_110_units": -35.27272727272728,
+          "flat_110_roi": -0.10038110804221187,
+          "flat_110_units": -12.748400721360907,
           "tier": "p55"
         },
         "p58": {
-          "n": 124,
-          "decided": 119,
-          "wins": 46,
-          "losses": 73,
-          "pushes": 5,
-          "hit_rate": 0.3865546218487395,
+          "n": 90,
+          "decided": 87,
+          "wins": 44,
+          "losses": 43,
+          "pushes": 3,
+          "hit_rate": 0.5057471264367817,
           "hit_ci": [
-            0.3039147393264819,
-            0.47629001215835715
+            0.4026891499485618,
+            0.6083190225186779
           ],
-          "units": -30.969074701917304,
-          "roi": -0.24975060243481698,
+          "units": -2.6637272448606666,
+          "roi": -0.02959696938734074,
           "roi_ci": [
-            -0.4308498646818098,
-            -0.06284505293538485
+            -0.1919959702512071,
+            0.11818501786430341
           ],
-          "flat_110_roi": -0.25146627565982405,
-          "flat_110_units": -31.181818181818183,
+          "flat_110_roi": -0.02959696938734074,
+          "flat_110_units": -2.6637272448606666,
           "tier": "p58"
         },
         "p62": {
-          "n": 81,
-          "decided": 79,
-          "wins": 34,
-          "losses": 45,
-          "pushes": 2,
-          "hit_rate": 0.43037974683544306,
+          "n": 57,
+          "decided": 56,
+          "wins": 27,
+          "losses": 29,
+          "pushes": 1,
+          "hit_rate": 0.48214285714285715,
           "hit_ci": [
-            0.3269364765548295,
-            0.5402799943969628
+            0.35668005624426746,
+            0.609898377487451
           ],
-          "units": -14.043166725385285,
-          "roi": -0.1733724287084603,
+          "units": -4.277840604654747,
+          "roi": -0.07504983516938153,
           "roi_ci": [
-            -0.3904000676465321,
-            0.06235792879260897
+            -0.23466103972653984,
+            0.12654893934194747
           ],
-          "flat_110_roi": -0.17396184062850728,
-          "flat_110_units": -14.09090909090909,
+          "flat_110_roi": -0.07504983516938153,
+          "flat_110_units": -4.277840604654747,
           "tier": "p62"
         }
       },
@@ -142,11 +142,11 @@
             0.409626564418254,
             0.5464370476605425
           ],
-          "units": -17.5695344823417,
-          "roi": -0.08446891578048896,
+          "units": -17.569534482341698,
+          "roi": -0.08446891578048893,
           "roi_ci": [
             -0.2664141249286072,
-            0.10386484010546497
+            0.10386484010546496
           ]
         },
         "favorite": {
@@ -170,51 +170,51 @@
         "ridge": {
           "n": 208,
           "decided": 201,
-          "wins": 90,
-          "losses": 111,
+          "wins": 94,
+          "losses": 107,
           "pushes": 7,
-          "hit_rate": 0.44776119402985076,
+          "hit_rate": 0.46766169154228854,
           "hit_ci": [
-            0.38063594045003635,
-            0.5168458210671555
+            0.3999362077724877,
+            0.5366001207857738
           ],
-          "units": -29.135485992111697,
-          "roi": -0.14007445188515238,
+          "units": -20.21444346927493,
+          "roi": -0.09718482437151409,
           "roi_ci": [
-            -0.28345621291015294,
-            0.0010760140412331856
+            -0.2110367269106132,
+            0.021867371406517642
           ]
         }
       },
       "cover": {
         "n": 201,
-        "brier_model": 0.2892456356311387,
-        "brier_market": 0.24946752799747673,
-        "logloss_model": 0.7790016869378856,
-        "logloss_market": 0.6920818304216831
+        "brier_model": 0.26826442456870914,
+        "brier_market": 0.25,
+        "logloss_model": 0.734506885709681,
+        "logloss_market": 0.6931471805599452
       },
       "win": {
         "n": 207,
-        "brier_model": 0.24322456680153243,
+        "brier_model": 0.22913603217325643,
         "brier_market": 0.20907564639715248,
-        "logloss_model": 0.6802507491885226,
+        "logloss_model": 0.6501144080482177,
         "logloss_market": 0.6057635405135051,
-        "brier_home_rate": 0.2492940325328479,
-        "logloss_home_rate": 0.69173458035381
+        "brier_home_rate": 0.24929403253284785,
+        "logloss_home_rate": 0.6917345803538099
       },
       "margin": {
         "n": 208,
-        "rmse_model": 13.51264697491899,
-        "rmse_ridge": 12.702806640060237,
+        "rmse_model": 12.834322465328848,
+        "rmse_ridge": 13.691877153991705,
         "rmse_market": 11.976489388669915,
-        "mae_model": 10.711370980796906,
-        "mae_ridge": 9.989844317536113,
+        "mae_model": 10.137973617393813,
+        "mae_ridge": 10.893269230769231,
         "mae_market": 9.415865384615385
       },
       "closing_residual": {
-        "corr_edge_vs_residual": -0.14269491330125877,
-        "slope_points_per_point_of_edge": -0.36234206543528164,
-        "mean_abs_edge": 3.808202868184218
+        "corr_edge_vs_residual": -0.026513258750063037,
+        "slope_points_per_point_of_edge": -0.07476075019059679,
+        "mean_abs_edge": 3.1696270875560755
       }
     },
     "2025_walkforward": {
@@ -572,64 +572,64 @@
   },
   "edge_buckets_2026": [
     {
-      "n": 67,
-      "decided": 65,
-      "wins": 31,
-      "losses": 34,
-      "pushes": 2,
-      "hit_rate": 0.47692307692307695,
+      "n": 74,
+      "decided": 70,
+      "wins": 40,
+      "losses": 30,
+      "pushes": 4,
+      "hit_rate": 0.5714285714285714,
       "hit_ci": [
-        0.36021590253064156,
-        0.5962057959772373
+        0.4547762667382278,
+        0.6806487511378745
       ],
-      "units": -5.713073695119455,
-      "roi": -0.08526975664357396,
+      "units": 6.334667863789853,
+      "roi": 0.08560361978094395,
       "roi_ci": [
-        -0.3854643898349945,
-        0.2461144240087186
+        -0.09524833907317942,
+        0.25057357755106646
       ],
-      "bucket": "|edge| < 2"
+      "bucket": "|edge| < 1.5"
     },
     {
-      "n": 141,
-      "decided": 136,
-      "wins": 52,
-      "losses": 84,
-      "pushes": 5,
-      "hit_rate": 0.38235294117647056,
+      "n": 134,
+      "decided": 131,
+      "wins": 60,
+      "losses": 71,
+      "pushes": 3,
+      "hit_rate": 0.4580152671755725,
       "hit_ci": [
-        0.3049747038923803,
-        0.46619496235857777
+        0.37510645160595435,
+        0.5433163496660566
       ],
-      "units": -36.559027301557826,
-      "roi": -0.2592838815713321,
+      "units": -15.870093843054029,
+      "roi": -0.11843353614219425,
       "roi_ci": [
-        -0.4160087745049209,
-        -0.10735084937757802
+        -0.2621597588292522,
+        0.02465332843038695
       ],
-      "bucket": "|edge| >= 2"
+      "bucket": "|edge| >= 1.5"
     },
     {
-      "n": 114,
-      "decided": 109,
-      "wins": 44,
-      "losses": 65,
-      "pushes": 5,
-      "hit_rate": 0.4036697247706422,
+      "n": 81,
+      "decided": 78,
+      "wins": 37,
+      "losses": 41,
+      "pushes": 3,
+      "hit_rate": 0.47435897435897434,
       "hit_ci": [
-        0.3163628599203119,
-        0.49753556052037673
+        0.36737081694801105,
+        0.5837542832455336
       ],
-      "units": -24.87383660667921,
-      "roi": -0.21819154918139658,
+      "units": -7.1538126070687875,
+      "roi": -0.08831867416134305,
       "roi_ci": [
-        -0.40334087870446833,
-        -0.03678974861059464
+        -0.26916919209391266,
+        0.07207384460020885
       ],
       "bucket": "|edge| >= 3"
     }
   ],
-  "book_reading": "Disagreement with the close points the wrong way: when the model wants the number moved, the close has been the side that was right (correlation -0.143, slope -0.36 points of closing residual per point of model edge). Model RMSE is 13.51; the close is 11.98. Mean absolute disagreement is 3.8 points, which is a large proposed move. On the precommitted |edge| \u2265 3 bucket the model went 44-65 (40.4%, n=109). A desk should not shade a posted number toward this fundamental model. The balanced \u2212110 game holds about 4.55% of handle (10 units kept on 220 units of equal action). Beating that hold from the outside requires 52.38% at \u2212110. Ticket and handle splits are not in the public feed, so public-versus-sharp money is not estimated.",
+  "book_reading": "Disagreement with the close points the wrong way: when the model wants the number moved, the close has been the side that was right (correlation -0.027, slope -0.07 points of closing residual per point of model edge). Model RMSE is 12.83; the close is 11.98. Mean absolute disagreement is 3.2 points, which is a large proposed move. On the precommitted |edge| \u2265 3 bucket the model went 37-41 (47.4%, n=78). A desk should not shade a posted number toward this fundamental model. The balanced \u2212110 game holds about 4.55% of handle (10 units kept on 220 units of equal action). Beating that hold from the outside requires 52.38% at \u2212110. Ticket and handle splits are not in the public feed, so public-versus-sharp money is not estimated.",
   "protocol": {
     "train": "2022 through the week before each test week, regular season and playoffs",
     "eval": "2026 regular season, walk-forward, weeks that have been played",
@@ -639,5 +639,6 @@
     "prices": "Closing spread odds when posted, otherwise \u2212110. A flat \u2212110 sensitivity is also reported.",
     "tiers": "All games, plus cover probability at least 55%, 58%, and 62%. Cuts were not chosen on 2026.",
     "simulator": "8,000 draws. Remaining regular-season margins use the forward XGBoost mean and the 2026 sigma. Playoff margins use the same model on current ratings with the higher seed at home and the Super Bowl neutral. Strength does not update inside the simulation. Tie-breaks are win percentage, head-to-head, division win percentage for teams in the same division, conference win percentage, point differential, then a coin flip."
-  }
+  },
+  "model_note": "Headline line is a shrunk opponent-adjusted point rating with home field, a 3-year half-life of 4 seasons, and continuity (coach, quarterback, returning snaps) scaling how much of last year carries. The closing spread is not an input. Matchup EPA, pass/rush splits, success rate, QB EPA/CPOE, and turnover luck were added on top of this rating for 2024\u20132025 and did not lower MAE."
 }

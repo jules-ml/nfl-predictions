@@ -433,8 +433,8 @@ def tickets_html(
     {_club(home, "home", info.get(home, {}), home_rec, uris)}
   </div>
   <div class="prices">
-    <div class="price"><span>MARKET</span><strong>{_line_text(home, away, series.spread_line if has_line else np.nan)}</strong><em>{_american(home_price) if has_line else "weeks 16–18 open later"}</em></div>
-    <div class="price"><span>FAIR LINE</span><strong>{_line_text(home, away, series.mu_xgb)}</strong><em>xgboost margin</em></div>
+    <div class="price"><span>VEGAS LINE</span><strong>{_line_text(home, away, series.spread_line if has_line else np.nan)}</strong><em>{_american(home_price) if has_line else "not posted"}</em></div>
+    <div class="price"><span>MODEL LINE</span><strong>{_line_text(home, away, series.mu_xgb)}</strong><em>no market spread in the fit</em></div>
     <div class="price"><span>COVER</span><strong>{cover_value} {cover_team}</strong><em>{edge}</em></div>
     <div class="price"><span>STRAIGHT UP</span><strong>{su_p:.0%} {su_team}</strong><em>P(win) from the margin</em></div>
   </div>

@@ -2,75 +2,66 @@
 
 A walk-forward NFL margin model, graded the way a sportsbook would grade it: against the closing number, with the juice included.
 
-On the 2026 regular season through week 14 (201 decided bets), the model covered **41.3%** (95% Wilson interval **34.7–48.2%**), **ROI −20.3%**, **−42.3 units**. The entire interval is below the 52.38% break-even at −110. The closing line is still the better margin forecast (**RMSE 11.98** versus the model's **13.51**). That is the result. It is not a betting card.
+On the 2026 regular season through week 14 (201 decided bets), the shrunk power rating covered **49.8%** (95% Wilson interval **42.9–56.6%**), **ROI −4.6%**, **−9.5 units**. The interval includes 50% and includes the 52.38% break-even, so this is not a demonstrated edge. Mean absolute error is **10.14** points against **9.42** for the closing line. That is in the range of a serious public power rating, and it is still a bit behind the market. It is not a betting card.
+
+The previous four-feature XGBoost was at 41.3% ATS with lines like Miami −13.7 in week 1. That was overconfidence, not a flipped spread sign. The grading on Chicago–Miami, Miami–Las Vegas, and the Chargers–Seattle push was checked by hand. The fix is shrinkage, a cap on early-season lines, and continuity.
 
 ## Final model
 
-Exactly four features, all pregame, none of them a team name:
+The published line is an opponent-adjusted point rating. It does not take the closing spread as an input.
 
-| Feature | Meaning |
-| --- | --- |
-| `home_off` | Home offense EPA per play, season to date, prior games only |
-| `away_off` | Away offense EPA per play, same construction |
-| `home_def` | Home defense EPA allowed per play |
-| `away_def` | Away defense EPA allowed per play |
+- Home field is fit from the training games and clipped to 1.5–3.2 points.
+- Last year's rating is multiplied by 0.6, then by a continuity score, before it is used as a prior.
+- Continuity is the week-1 head coach (known before kickoff), whether the quarterbacks who have already started are last year's primary passer, and the share of last year's snaps by players who have already played this season. Week 1 has no snaps yet, so a new coach zeros the carryover.
+- The fit uses three prior seasons, with a four-season half-life.
+- Week 1 lines are capped at ±7.5 points.
 
-Each rating is shrunk toward last season with 150 plays of prior, so week 1 is last year's team and week 14 is mostly this year. The current game is not in its own rating. XGBoost regresses the home margin. Cover probability is the normal probability that the margin beats the close, with the scale taken from the previous season's residuals (13.35 points for 2026).
+On 2023–2025 that specification had the lowest error of the window grid (3, 5, and 10 seasons, with and without decay, with and without continuity). Longer windows were slightly worse. Continuity lowered error by about 0.01 point and is what stops a rebuilt club from keeping its old rating.
 
-SHAP on the model that prices week 15, mean absolute contribution in points of margin:
+Week 1, 2026, Miami at Las Vegas: the old model posted Miami −13.7. With continuity and the cap, the line is about Miami −1.3 (home margin −1.34) against a close of Las Vegas −3. Las Vegas won by 14. The new line is still on the wrong side, and it is no longer an absurd number. Kansas City, same coach, keeps its prior.
 
-| Feature | Mean \|SHAP\| |
-| --- | --- |
-| Home offense | 3.13 |
-| Away offense | 3.08 |
-| Home defense | 2.15 |
-| Away defense | 1.32 |
+## What did not help out of sample
+
+These were added on top of the power rating and scored on 2024–2025. The baseline MAE was 10.66. A lower number would have been kept.
+
+| Addition | 2024–25 MAE | ATS |
+| --- | --- | --- |
+| Power rating alone | 10.66 | 49.9% |
+| Ridge on the rating | 11.14 | 47.3% |
+| Plus overall matchup (off vs def) | 11.15 | 47.3% |
+| Plus pass and rush matchups | 11.19 | 46.4% |
+| Plus success rate | 11.14 | 47.7% |
+| Plus QB EPA and CPOE | 10.96 | 48.5% |
+| Plus turnover luck | 11.15 | 47.3% |
+| All of the above, ridge | 11.00 | 46.4% |
+| All of the above, depth-2 XGBoost, early stopping, monotone constraints | 10.89 | 50.0% |
+
+Quarterback EPA was the least harmful add-on and was still 0.3 points worse than the rating alone. The regularized tree got back to a coin-flip cover rate and was still worse on error. None of them replaced the rating.
+
+An earlier screen of raw EPA levels, form, rest, dome, travel, primetime, altitude, key numbers, and observed weather is in `outputs/feature_selection.json`. Those also failed a pre-2026 log-loss test. Observed temperature is not a forecast, so it was never eligible.
 
 ## Edge spotlight
 
-Nobody beats the close overall. The model line was closer to the final margin in **36.1%** of 208 games (mean absolute error **10.71** versus **9.42** for the close). On disagreements of at least 3 points, the model was closer in **33%** of games and those sides covered **40.4%** (−24.9 units, 109 decided). Disagreements of at least 1.5 points covered **39.5%** (−37.3 units).
+Nobody beats the close overall. The model line was closer to the final margin in **45.7%** of 208 games (mean absolute error **10.14** versus **9.42** for the close). On disagreements of at least 3 points, the model was closer in **40.7%** of games and those sides covered **47.4%** (−7.2 units, 78 decided). Disagreements of at least 1.5 points covered **45.8%** (−15.9 units).
 
-The spotlight cards are the three largest gaps of 3+ points where the model line was closer, shown next to the three largest gaps where it was not. One win: week 14, Chicago at Miami. The close was CHI −16.5. The model line was CHI −4.9. Miami lost by 6. The model missed the margin by 1.1 points; the close missed by 10.5, and Miami covered. One miss: week 1, Miami at Las Vegas. The model had Miami much too strong. Vegas was closer by a wide margin.
+The spotlight cards are the three largest gaps of 3+ points where the model line was closer, shown next to the three largest gaps where it was not. One win: week 14, Chicago at Miami. The close was CHI −16.5. The model line was CHI −2.2. Miami lost by 6. The model missed by 3.8 points; the close missed by 10.5, and Miami covered. One miss: week 7, Carolina at Philadelphia. The model had Philadelphia −9.8 against a close of Carolina −3.0 and was much farther from the final margin than the market.
 
 There is no opening line in the public schedule, so these cards are not closing-line value. They do not show the number moving toward the model. They show whose number finished closer to the score.
-
-## What was tested and left out
-
-Every other candidate was added, alone, to those four ratings and scored on a 2024–2025 walk-forward. A group had to cut mean log loss (straight-up and against the spread, averaged) by at least 0.002. 2026 was not used to choose. None cleared the bar. The screen used 80 trees and a fixed 13.5-point scale so the comparison is about the features, not a retune.
-
-| Group | Δ log loss | In the final model |
-| --- | --- | --- |
-| Recent form (last 4 games) | +0.0087 | No |
-| Rest difference | +0.0020 | No |
-| Division game | +0.0040 | No |
-| Neutral site | +0.0025 | No |
-| Dome and surface | +0.0054 | No |
-| Short week and bye | +0.0015 | No |
-| Travel miles and time zone | +0.0072 | No |
-| Primetime | +0.0029 | No |
-| Altitude (Denver, Mexico City) | +0.0022 | No |
-| Key number (3 or 7) | +0.0019 | No |
-| Previous starter listed Out | +0.0056 | No |
-| Observed temperature and wind | +0.0105 | No, and not eligible |
-
-Observed weather is the actual game temperature and wind. That is an upper bound on a forecast, and it still made the probabilities worse. There is no free historical forecast feed in this build, so weather never enters the model. A retractable roof's open or closed state is not used either: that is a game-day decision. The dome flag is only a fixed dome. Quarterback availability is the previous starter on an injury report dated on or before kickoff, not the quarterback who happened to play. 2025 and 2026 injury files have no timestamp, so those seasons use the weekly report as published.
-
-![Feature screen](outputs/figs/feature_screen.png)
 
 ## 2026 scoreboard
 
 | Rule | Hit rate | ROI | Units | Decided |
 | --- | --- | --- | --- | --- |
-| XGBoost, every close | 41.3% | −20.3% | −42.3 | 201 |
-| XGBoost, cover probability ≥ 55% | 39.7% | −23.2% | −35.1 | 146 |
-| Ridge, same four features | 44.8% | −14.0% | −29.1 | 201 |
-| Always home | 47.8% | −8.4% | −17.6 | 201 |
-| Always favorite | 51.7% | −1.5% | −3.2 | 201 |
-| Closing line as a margin forecast | RMSE 11.98 | | | |
+| Power rating, every close | 49.8% | −4.6% | −9.5 | 201 |
+| Edge of at least 1.5 points | 45.8% | | −15.9 | 131 |
+| Edge of at least 3 points | 47.4% | | −7.2 | 78 |
+| Flat 2.4-point home field | see the app | | | |
+| Closing line, mean absolute error | 9.42 points | | | |
+| Model line, mean absolute error | 10.14 points | | | |
 
-Ridge RMSE on the same games is 12.70. It beats XGBoost and loses to the close. Disagreement with the close is negatively correlated with the closing residual (−0.14): when the model wants the number moved, the close has been the side that was right. Cover Brier is 0.289 against 0.249 for the no-vig close. Home-win Brier is 0.243 against 0.209 for the no-vig moneyline.
+Root mean squared error is 12.83 for the model and 11.98 for the close, so the market is still sharper on a squared-error basis even though absolute error is close. The model line was closer on 45.7% of games. When it disagrees, it is not a reliable fade of the close.
 
-2025, for robustness: a model frozen on 2022–2024 covered 48.0% (ROI −8.4%). The 2025 walk-forward covered 50.2% (ROI −4.2%). Same conclusion.
+The same rating, walked forward through 2025, is in `outputs/backtest_2025_walkforward.csv`. The 2023–2025 window grid that selected this specification is in `outputs/power_study.json`. The matchup test is in `outputs/rich_feature_study.json`.
 
 Closing-line value against an earlier number is not estimated. nflverse publishes one closing spread. Betting the close has CLV of zero by construction.
 

@@ -166,7 +166,23 @@ if screen_path.exists():
 else:
     st.caption("Feature screen has not been written yet.")
 
-section("DRIVERS", "What moves the fair line")
+section("DRIVERS", "What was added on top of the rating")
+rich_path = __import__("pathlib").Path(__file__).resolve().parents[1] / "outputs" / "rich_feature_study.json"
+if rich_path.exists():
+    rich = json.loads(rich_path.read_text())
+    base_mae = next(row["mae_model"] for row in rich if row["name"] == "power_w3_decay_cont")
+    rows = []
+    for row in rich:
+        rows.append([
+            row["name"].replace("_", " "),
+            f"{row['mae_model']:.2f}",
+            f"{row['mae_model'] - base_mae:+.2f}",
+            f"{row['hit_rate']:.1%}",
+        ])
+    st.html(desk_table(["Model, 2024–25", "MAE", "Vs power rating", "ATS"], rows))
+    st.caption("Negative MAE difference would mean the extra features beat the shrunk rating. None did. The XGBoost row is depth 2, heavy regularization, monotone constraints, and early stopping on the last 180 training games.")
+
+section("DRIVERS", "Earlier tree importances")
 shap = bundle["shap"].sort_values("mean_abs_shap", ascending=True)
 fig = go.Figure(go.Bar(
     x=shap["mean_abs_shap"],

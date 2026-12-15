@@ -32,16 +32,23 @@ Closing-line value against an earlier number is **not** estimated. {m['clv']['re
 """
 )
 
-section("FEATURES", "Known before kickoff, then screened")
+section("LINE", "An odds-maker, not a copy of the spread")
+st.markdown(
+    """
+The number on the board is a shrunk opponent-adjusted point rating. It never sees the closing spread. Home field is estimated from the games in the fit and kept between 1.5 and 3.2 points. Last year's rating carries forward at 60 percent, and only when the club is continuous: the week-1 head coach matches last year's coach, the quarterbacks who have already started match last year's primary passer, and the share of last year's snaps belongs to players who have already played this season. A new head coach zeros that carryover, which is why a week-1 line can no longer be two touchdowns. Week 1 itself cannot post a spread past ±7.5; the cap widens toward ±14 as the season goes on.
+
+On 2023–2025 the best of the precommitted window grid was a 3-year sample with a 4-season half-life and continuity turned on. Longer windows were slightly worse. Continuity helped a little on error and is what pulls a rebuilt roster back to the league average. Matchup EPA, pass-versus-rush splits, success rate, quarterback EPA and CPOE, and turnover luck were then added on top of that rating, in a ridge and in a depth-2 XGBoost with early stopping and monotone constraints. None of them beat the rating's own error on 2024–2025, so they are not in the published line.
+"""
+)
+
+section("FEATURES", "What the earlier EPA screen found")
 screen_path = __import__("pathlib").Path(__file__).resolve().parents[1] / "outputs" / "feature_selection.json"
 screen = json.loads(screen_path.read_text()) if screen_path.exists() else None
 if screen:
     final = ", ".join(f"`{name}`" for name in screen["final_features"])
     st.markdown(
         f"""
-The final model uses exactly these columns: {final}.
-
-Those four are season-to-date offensive and defensive EPA per play, shrunk toward last season (150 plays of prior) and built only from games already played. Last-four form, rest, division, neutral site, dome, surface, travel, time zone, primetime, altitude, key numbers, quarterback availability, and observed weather were each added to that core and scored on 2024–2025. A group had to cut mean log loss by at least {screen['keep_margin']:.3f}. None did. {screen['combination_note']}
+This table is an earlier experiment, not the published line. An EPA-only core ({final}) was the best of that screen. Last-four form, rest, division, neutral site, dome, surface, travel, time zone, primetime, altitude, key numbers, quarterback availability, and observed weather were each added and scored on 2024–2025. A group had to cut mean log loss by at least {screen['keep_margin']:.3f}. None did. {screen['combination_note']}
 
 Team names are not features. The closing spread is not a feature, except the key-number indicator if that group was kept. Observed temperature and wind were scored as an upper bound and are not in the final model: the historical file is the observation, not a forecast, and no free forecast archive is wired in. A retractable roof's open/closed state is not used, because that is a game-day call. Quarterback availability, when tested, is the previous starter listed Out on a report dated on or before kickoff, not the quarterback who happened to play.
 """

@@ -333,8 +333,8 @@ def edge_buckets(pred: pd.DataFrame) -> list[dict]:
     scored["outcome_model"] = scored["outcome_model"].astype(int)
     rows = []
     for name, mask in (
-        ("|edge| < 2", scored["edge"].abs() < 2),
-        ("|edge| >= 2", scored["edge"].abs() >= 2),
+        ("|edge| < 1.5", scored["edge"].abs() < 1.5),
+        ("|edge| >= 1.5", scored["edge"].abs() >= 1.5),
         ("|edge| >= 3", scored["edge"].abs() >= 3),
     ):
         part = scored.loc[mask]

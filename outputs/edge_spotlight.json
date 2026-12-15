@@ -1,35 +1,35 @@
 {
-  "rule": "Material disagreement is an absolute gap of at least 3 points between the model line and the close. A model win means the model line was closer to the final margin than the close. The cards are the three largest such wins and the three largest misses. They are not a screened subset of only the good results.",
+  "rule": "Material disagreement is an absolute gap of at least 3 points. A win means the model line was closer to the final margin than the close. The three largest wins are shown next to the three largest misses.",
   "clv": {
     "available": false,
-    "reason": "nflverse records one closing spread. There is no opening number, so closing-line value and 'the line moved toward the model' cannot be measured. Closer-to-the-margin is the claim these cards make."
+    "reason": "The public schedule has one closing number, so open-to-close movement is not measurable. These cards are closer-to-the-margin, not closing-line value."
   },
   "overall": {
     "n": 208,
     "decided": 201,
-    "hit_rate": 0.4129353233830846,
-    "units": -42.27210099667728,
-    "closer_rate": 0.3605769230769231,
-    "mae_model": 10.711370982533653,
+    "hit_rate": 0.4975124378109453,
+    "units": -9.535425979264183,
+    "closer_rate": 0.4567307692307692,
+    "mae_model": 10.137973617393813,
     "mae_vegas": 9.415865384615385
   },
   "edge_1_5": {
-    "n": 157,
-    "decided": 152,
-    "hit_rate": 0.39473684210526316,
-    "units": -37.33813211520848,
-    "closer_rate": 0.33121019108280253,
-    "mae_model": 11.182109963738855,
-    "mae_vegas": 9.48407643312102
+    "n": 134,
+    "decided": 131,
+    "hit_rate": 0.4580152671755725,
+    "units": -15.870093843054029,
+    "closer_rate": 0.417910447761194,
+    "mae_model": 10.85815796489826,
+    "mae_vegas": 9.712686567164178
   },
   "edge_3": {
-    "n": 114,
-    "decided": 109,
-    "hit_rate": 0.4036697247706422,
-    "units": -24.873836606679212,
-    "closer_rate": 0.3333333333333333,
-    "mae_model": 10.908866809096493,
-    "mae_vegas": 8.885964912280702
+    "n": 81,
+    "decided": 78,
+    "hit_rate": 0.47435897435897434,
+    "units": -7.1538126070687875,
+    "closer_rate": 0.4074074074074074,
+    "mae_model": 11.258491144100628,
+    "mae_vegas": 9.518518518518519
   },
   "wins": [
     {
@@ -42,12 +42,12 @@
       "away_score": 29,
       "home_score": 23,
       "margin": -6.0,
-      "model_line": -4.8549476,
+      "model_line": -2.2134933742680127,
       "vegas_line": -16.5,
-      "model_line_text": "CHI -4.9",
+      "model_line_text": "CHI -2.2",
       "vegas_line_text": "CHI -16.5",
-      "edge": 11.645052433013916,
-      "model_ae": 1.1450524,
+      "edge": 14.286506625731988,
+      "model_ae": 3.7865066257319873,
       "vegas_ae": 10.5,
       "model_closer": true,
       "bet_team": "MIA",
@@ -55,106 +55,70 @@
       "units": 0.9259259259259259,
       "drivers": [
         {
-          "feature": "away_off",
-          "label": "Away offense EPA/play",
-          "points": -2.913424491882324,
-          "toward": "away"
-        },
-        {
-          "feature": "home_off",
-          "label": "Home offense EPA/play",
-          "points": -2.3724100589752197,
-          "toward": "away"
-        },
-        {
-          "feature": "home_def",
-          "label": "Home defense EPA allowed",
-          "points": -1.968066930770874,
+          "feature": "power_rating",
+          "label": "Shrunk point rating, 3-year decay, continuity prior",
+          "points": -2.2134933742680127,
           "toward": "away"
         }
       ]
     },
     {
       "kind": "closer",
-      "game_id": "2026_04_DAL_HOU",
-      "gameday": "2026-10-04",
-      "week": 4,
-      "away_team": "DAL",
-      "home_team": "HOU",
-      "away_score": 34,
-      "home_score": 30,
-      "margin": -4.0,
-      "model_line": -6.220128,
-      "vegas_line": 3.0,
-      "model_line_text": "DAL -6.2",
-      "vegas_line_text": "HOU -3.0",
-      "edge": -9.220128059387207,
-      "model_ae": 2.220128,
-      "vegas_ae": 7.0,
+      "game_id": "2026_05_BAL_ATL",
+      "gameday": "2026-10-11",
+      "week": 5,
+      "away_team": "BAL",
+      "home_team": "ATL",
+      "away_score": 30,
+      "home_score": 23,
+      "margin": -7.0,
+      "model_line": -5.399216430388311,
+      "vegas_line": 3.5,
+      "model_line_text": "BAL -5.4",
+      "vegas_line_text": "ATL -3.5",
+      "edge": -8.89921643038831,
+      "model_ae": 1.6007835696116892,
+      "vegas_ae": 10.5,
       "model_closer": true,
-      "bet_team": "DAL",
+      "bet_team": "BAL",
       "outcome": 1,
-      "units": 0.8695652173913043,
+      "units": 0.8,
       "drivers": [
         {
-          "feature": "home_off",
-          "label": "Home offense EPA/play",
-          "points": -4.012236595153809,
-          "toward": "away"
-        },
-        {
-          "feature": "away_off",
-          "label": "Away offense EPA/play",
-          "points": -3.888690710067749,
-          "toward": "away"
-        },
-        {
-          "feature": "away_def",
-          "label": "Away defense EPA allowed",
-          "points": -1.5885664224624634,
+          "feature": "power_rating",
+          "label": "Shrunk point rating, 3-year decay, continuity prior",
+          "points": -5.399216430388311,
           "toward": "away"
         }
       ]
     },
     {
       "kind": "closer",
-      "game_id": "2026_06_LAC_KC",
-      "gameday": "2026-10-18",
-      "week": 6,
-      "away_team": "LAC",
-      "home_team": "KC",
-      "away_score": 6,
-      "home_score": 22,
-      "margin": 16.0,
-      "model_line": 16.057,
-      "vegas_line": 7.5,
-      "model_line_text": "KC -16.1",
-      "vegas_line_text": "KC -7.5",
-      "edge": 8.556999206542969,
-      "model_ae": 0.05699999999999861,
-      "vegas_ae": 8.5,
+      "game_id": "2026_05_TB_DAL",
+      "gameday": "2026-10-08",
+      "week": 5,
+      "away_team": "TB",
+      "home_team": "DAL",
+      "away_score": 24,
+      "home_score": 16,
+      "margin": -8.0,
+      "model_line": 0.9597716940502273,
+      "vegas_line": 9.5,
+      "model_line_text": "DAL -1.0",
+      "vegas_line_text": "DAL -9.5",
+      "edge": -8.540228305949773,
+      "model_ae": 8.959771694050227,
+      "vegas_ae": 17.5,
       "model_closer": true,
-      "bet_team": "KC",
+      "bet_team": "TB",
       "outcome": 1,
-      "units": 0.9259259259259259,
+      "units": 0.8928571428571429,
       "drivers": [
         {
-          "feature": "home_off",
-          "label": "Home offense EPA/play",
-          "points": 8.045125961303711,
+          "feature": "power_rating",
+          "label": "Shrunk point rating, 3-year decay, continuity prior",
+          "points": 0.9597716940502273,
           "toward": "home"
-        },
-        {
-          "feature": "away_off",
-          "label": "Away offense EPA/play",
-          "points": 5.972018241882324,
-          "toward": "home"
-        },
-        {
-          "feature": "away_def",
-          "label": "Away defense EPA allowed",
-          "points": -2.349855899810791,
-          "toward": "away"
         }
       ]
     }
@@ -162,127 +126,91 @@
   "misses": [
     {
       "kind": "miss",
-      "game_id": "2026_01_MIA_LV",
-      "gameday": "2026-09-13",
-      "week": 1,
-      "away_team": "MIA",
-      "home_team": "LV",
-      "away_score": 13,
-      "home_score": 27,
-      "margin": 14.0,
-      "model_line": -13.674649,
-      "vegas_line": 3.0,
-      "model_line_text": "MIA -13.7",
-      "vegas_line_text": "LV -3.0",
-      "edge": -16.674649238586426,
-      "model_ae": 27.674649000000002,
-      "vegas_ae": 11.0,
+      "game_id": "2026_06_CAR_PHI",
+      "gameday": "2026-10-18",
+      "week": 6,
+      "away_team": "CAR",
+      "home_team": "PHI",
+      "away_score": 25,
+      "home_score": 14,
+      "margin": -11.0,
+      "model_line": 9.8,
+      "vegas_line": -3.0,
+      "model_line_text": "PHI -9.8",
+      "vegas_line_text": "CAR -3.0",
+      "edge": 12.8,
+      "model_ae": 20.8,
+      "vegas_ae": 8.0,
+      "model_closer": false,
+      "bet_team": "PHI",
+      "outcome": -1,
+      "units": -1.0,
+      "drivers": [
+        {
+          "feature": "power_rating",
+          "label": "Shrunk point rating, 3-year decay, continuity prior",
+          "points": 9.8,
+          "toward": "home"
+        }
+      ]
+    },
+    {
+      "kind": "miss",
+      "game_id": "2026_12_NYJ_MIA",
+      "gameday": "2026-11-29",
+      "week": 12,
+      "away_team": "NYJ",
+      "home_team": "MIA",
+      "away_score": 23,
+      "home_score": 12,
+      "margin": -11.0,
+      "model_line": 5.6216556728670755,
+      "vegas_line": -6.5,
+      "model_line_text": "MIA -5.6",
+      "vegas_line_text": "NYJ -6.5",
+      "edge": 12.121655672867075,
+      "model_ae": 16.621655672867075,
+      "vegas_ae": 4.5,
       "model_closer": false,
       "bet_team": "MIA",
       "outcome": -1,
       "units": -1.0,
       "drivers": [
         {
-          "feature": "home_off",
-          "label": "Home offense EPA/play",
-          "points": -9.966053009033203,
-          "toward": "away"
-        },
-        {
-          "feature": "away_off",
-          "label": "Away offense EPA/play",
-          "points": -3.030130386352539,
-          "toward": "away"
-        },
-        {
-          "feature": "home_def",
-          "label": "Home defense EPA allowed",
-          "points": -2.6631791591644287,
-          "toward": "away"
-        }
-      ]
-    },
-    {
-      "kind": "miss",
-      "game_id": "2026_04_LAC_SEA",
-      "gameday": "2026-10-04",
-      "week": 4,
-      "away_team": "LAC",
-      "home_team": "SEA",
-      "away_score": 23,
-      "home_score": 30,
-      "margin": 7.0,
-      "model_line": 19.245512,
-      "vegas_line": 7.0,
-      "model_line_text": "SEA -19.2",
-      "vegas_line_text": "SEA -7.0",
-      "edge": 12.245512008666992,
-      "model_ae": 12.245512000000002,
-      "vegas_ae": 0.0,
-      "model_closer": false,
-      "bet_team": "SEA",
-      "outcome": 0,
-      "units": 0.0,
-      "drivers": [
-        {
-          "feature": "home_def",
-          "label": "Home defense EPA allowed",
-          "points": 8.10137939453125,
-          "toward": "home"
-        },
-        {
-          "feature": "away_off",
-          "label": "Away offense EPA/play",
-          "points": 3.869486093521118,
-          "toward": "home"
-        },
-        {
-          "feature": "home_off",
-          "label": "Home offense EPA/play",
-          "points": 3.437087059020996,
+          "feature": "power_rating",
+          "label": "Shrunk point rating, 3-year decay, continuity prior",
+          "points": 5.6216556728670755,
           "toward": "home"
         }
       ]
     },
     {
       "kind": "miss",
-      "game_id": "2026_01_ATL_PIT",
-      "gameday": "2026-09-13",
-      "week": 1,
-      "away_team": "ATL",
-      "home_team": "PIT",
-      "away_score": 13,
-      "home_score": 20,
-      "margin": 7.0,
-      "model_line": -4.4567623,
-      "vegas_line": 6.5,
-      "model_line_text": "ATL -4.5",
-      "vegas_line_text": "PIT -6.5",
-      "edge": -10.956762313842773,
-      "model_ae": 11.456762300000001,
-      "vegas_ae": 0.5,
+      "game_id": "2026_09_JAX_BAL",
+      "gameday": "2026-11-05",
+      "week": 9,
+      "away_team": "JAX",
+      "home_team": "BAL",
+      "away_score": 33,
+      "home_score": 10,
+      "margin": -23.0,
+      "model_line": 3.5499582487318775,
+      "vegas_line": -8.5,
+      "model_line_text": "BAL -3.5",
+      "vegas_line_text": "JAX -8.5",
+      "edge": 12.049958248731878,
+      "model_ae": 26.549958248731876,
+      "vegas_ae": 14.5,
       "model_closer": false,
-      "bet_team": "ATL",
+      "bet_team": "BAL",
       "outcome": -1,
       "units": -1.0,
       "drivers": [
         {
-          "feature": "away_off",
-          "label": "Away offense EPA/play",
-          "points": -3.211026191711426,
-          "toward": "away"
-        },
-        {
-          "feature": "home_def",
-          "label": "Home defense EPA allowed",
-          "points": -2.2654831409454346,
-          "toward": "away"
-        },
-        {
-          "feature": "home_off",
-          "label": "Home offense EPA/play",
-          "points": -1.2598168849945068,
-          "toward": "away"
+          "feature": "power_rating",
+          "label": "Shrunk point rating, 3-year decay, continuity prior",
+          "points": 3.5499582487318775,
+          "toward": "home"
         }
       ]
     }
